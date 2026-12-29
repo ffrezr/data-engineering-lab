@@ -1,0 +1,9 @@
+# Passwords never go into the repository
+.env
+
+# What the scripts create
+data/
+*.duckdb
+*.duckdb.wal
+__pycache__/
+.pytest_cache/

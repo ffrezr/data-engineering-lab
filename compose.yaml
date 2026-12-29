@@ -1,0 +1,61 @@
+# The whole lab: a database, and a container with the tools to work on it.
+# Start it with `docker compose up -d --wait`, and get in with `docker compose exec lab bash`.
+name: data-engineering-lab
+
+services:
+  # The database of the race company's app
+  db:
+    image: postgres:${POSTGRES_VERSION:-18.7}-trixie
+    # The app doesn't need this setting. Post 2.3 does, to read the changes from the log.
+    command: ["postgres", "-c", "wal_level=logical"]
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?Copy .env.example to .env first}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 2s
+      retries: 30
+
+  # Python, DuckDB, and psql. Every command of the series runs in here.
+  lab:
+    build: .
+    init: true
+    command: ["sleep", "infinity"]
+    working_dir: /lab
+    environment:
+      # psql and psycopg read these on their own, so no script needs to know the password
+      PGHOST: db
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB}
+      API_KEY: ${API_KEY}
+    volumes:
+      - .:/lab
+      - data:/lab/data
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Only for post 2.2: docker compose --profile nosql up -d --wait
+  mongo:
+    image: mongo:9.0
+    profiles: [nosql]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 2s
+      retries: 30
+
+  redis:
+    image: redis:8.8
+    profiles: [nosql]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      retries: 30
+
+volumes:
+  db:
+  data:
