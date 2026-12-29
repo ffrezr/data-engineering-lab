@@ -14,7 +14,8 @@ day = sys.argv[1]
 with psycopg.connect() as app:
     rows = app.execute(
         """
-        SELECT registration_id, races.name, runner_id, status, amount, registrations.currency, created_at
+        SELECT registration_id, races.name, runner_id, status, amount,
+               registrations.currency, created_at
         FROM registrations
         JOIN races USING (race_id)
         WHERE created_at::date = %s

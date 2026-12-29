@@ -29,7 +29,7 @@ def get(path, **params):
             wait = float(response.headers.get("Retry-After", wait))
         except httpx.TransportError as error:
             problem = type(error).__name__
-        print(f"  {problem} after id {params['after']}. Attempt {attempt} of {ATTEMPTS}, next one in {wait:.1f} s")
+        print(f"  {problem} with {params}. Attempt {attempt} of {ATTEMPTS}, next one in {wait:.1f} s")
         time.sleep(wait)
     raise SystemExit(f"No answer after {ATTEMPTS} attempts")
 

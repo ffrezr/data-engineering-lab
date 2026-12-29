@@ -18,7 +18,9 @@ for area in dict.fromkeys(question["area"] for question in questions):
     answers = [question["answer"] for question in questions if question["area"] == area]
     print(f"  {area:<10} {'#' * sum(answers):.<{2 * len(answers)}}")
 
-# The questions are in the order in which they should be fixed, and sorted() keeps it
-print("\nBuild next:")
-for number, question in enumerate(sorted(questions, key=lambda question: question["answer"])[:3], start=1):
-    print(f"  {number}. {question['next']}")
+# The lowest answers go first. The questions are in the order in which they should be fixed, and
+# sorted() keeps it between two that have the same answer
+open_questions = [question for question in questions if question["answer"] < 2]
+print("\nBuild next:" if open_questions else "\nNothing left on this list")
+for number, question in enumerate(sorted(open_questions, key=lambda question: question["answer"])[:3], start=1):
+    print(f"  {number}. {question['next'][question['answer']]}")

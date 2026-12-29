@@ -9,11 +9,50 @@ import sys
 import time
 
 import httpx
+import pymongo
 import pytest
+import redis
 
 
 def numbers(text):
     return [line.split()[-1] for line in text.splitlines()[1:]]
+
+
+SAME_ANSWERS = """python - <<'END'
+import json
+from ask import QUESTIONS
+
+last, page, minutes, clubs = [{shape: ask() for shape, (ask, reads) in shapes.items()} for shapes in QUESTIONS.values()]
+
+race, key = last["documents"][0]["race"], json.loads(last["keys"])
+assert last["tables"][0][:2] == (race["race_id"], race["splits"][-1]["km"]) == (key["race_id"], key["km"])
+assert page["tables"][0][:2] == (page["documents"][0]["name"], page["documents"][0]["club"])
+in_tables = [runners for minute, runners in minutes["tables"]]
+assert in_tables == [minute["runners"] for minute in minutes["documents"]] == [runners for at, runners in minutes["time series"]]
+assert clubs["tables"][0][0] == clubs["documents"][0]["_id"]
+END"""
+
+
+def the_other_databases_are_open():
+    try:
+        pymongo.MongoClient("mongodb://mongo", serverSelectionTimeoutMS=1000).admin.command("ping")
+        return redis.Redis(host="redis", socket_connect_timeout=1).ping()
+    except (pymongo.errors.PyMongoError, redis.RedisError):
+        return False
+
+
+def test_the_four_shapes_give_the_same_answers(post):
+    if not the_other_databases_are_open():
+        pytest.skip("Post 2.2 needs MongoDB and Redis: docker compose --profile nosql up -d --wait")
+    run = post("stage-2/2.2-four-shapes")
+    run("python load.py")
+    run(SAME_ANSWERS)
+    before = run("python clubs.py")
+    assert "invalid input syntax" in run("python new_version.py")
+    assert run("python clubs.py") == before
+    solution = run("python solution.py").splitlines()
+    assert solution[2].split() == ["string", "400"]
+    assert solution[5].split()[:2] == before.splitlines()[-1].split()[:2] == ["Kilometer", "Null"]
 
 
 def test_the_table_keeps_one_version_and_the_log_keeps_three(post):

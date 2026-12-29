@@ -4,7 +4,7 @@ Try to find at least four before you read this. Only two of the twelve raise an 
 
 | # | Day | What happens | Error? | Missing undercurrent | Post of the series |
 |---|---|---|---|---|---|
-| 1 | Monday | The app got 14 registrations, and the pipeline copied 12. Two people registered on Monday evening in Santiago and Chicago, when it was already Tuesday in UTC | No | Data management | 2.5 |
+| 1 | Monday | The app got 14 registrations, and the pipeline copied 12. Two people registered on Monday night in Chicago, when it was already Tuesday in UTC | No | Data management | 2.5 |
 | 2 | Tuesday | The app deletes a registration, and the warehouse still has it | No | Data architecture | 2.3, 4.2 |
 | 3 | Wednesday | The pipeline runs twice, and the day is there twice | No | Software engineering | 4.3 |
 | 4 | Thursday | Four registrations go from pending to paid, and the warehouse still says pending | No | Data architecture | 4.2 |

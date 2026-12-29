@@ -1,77 +1,149 @@
 # Ten questions about how an organization uses its data. The answer is 0, 1, or 2: the position of
 # the option that is true today, not the one you are working on.
 #
-# They are in the order in which I'd fix them. To answer for your own organization, copy this file,
-# change each `answer`, and run: python maturity.py my-company.toml
+# `next` has two steps: the one that follows a 0, and the one that follows a 1.
+#
+# The questions are in the order in which I'd fix them. To answer for your own organization, copy
+# this file, change each `answer`, and run: python maturity.py mine.toml
 
 name = "The race company"
 
 [[question]]
 area = "Use"
 ask = "Does someone who makes decisions want this to work?"
-options = ["Nobody in particular", "Yes, one person", "Yes, it's how they decide"]
+options = [
+    "Nobody in particular",
+    "Yes, one person",
+    "Yes, it's how they decide",
+]
 answer = 1
-next = "Find one person with a decision to make, and write down which one it is"
+next = [
+    "Find one person with a decision to make, and write down which one it is",
+    "Take the number to the meeting where that decision is made",
+]
 
 [[question]]
 area = "Risk"
 ask = "Who can see personal data?"
-options = ["Anyone who can open the database", "A list of people, kept by hand", "It depends on the role, and someone reviews it"]
+options = [
+    "Anyone who can open the database",
+    "A list of people, kept by hand",
+    "It depends on the role, and someone reviews it",
+]
 answer = 0
-next = "Close the access to personal data, except for those who need it"
+next = [
+    "Close the access to personal data, except for those who need it",
+    "Give the access by role, and review the list twice a year",
+]
 
 [[question]]
 area = "Data"
 ask = "Where do you run a heavy query?"
-options = ["On the app's database, or in a spreadsheet", "In a separate database", "On a platform that other teams also build on"]
+options = [
+    "On the app's database, or in a spreadsheet",
+    "In a separate database",
+    "On a platform that other teams also build on",
+]
 answer = 0
-next = "Copy the main source to a separate database, once a day"
+next = [
+    "Copy the main source to a separate database, once a day",
+    "Let other teams build on that database, with rules for what they add",
+]
 
 [[question]]
 area = "Operation"
 ask = "How does the data get there?"
-options = ["Someone exports it", "A script runs on a schedule", "Every step waits for the one before it, and tries again"]
+options = [
+    "Someone exports it",
+    "A script runs on a schedule",
+    "Every step waits for the one before it, and tries again",
+]
 answer = 0
-next = "Put that copy on a schedule, so that it doesn't depend on a person"
+next = [
+    "Put that copy on a schedule, so that it doesn't depend on a person",
+    "Make each step wait for the one before it, and try again when it fails",
+]
 
 [[question]]
 area = "Use"
 ask = "Someone needs a number. How do they get it?"
-options = ["They ask a person, who builds it by hand", "From a report that updates on its own", "They find it, and can see where it comes from"]
+options = [
+    "They ask a person, who builds it by hand",
+    "From a report that updates on its own",
+    "They find it, and can see where it comes from",
+]
 answer = 0
-next = "Turn the question that people ask the most into a report"
+next = [
+    "Turn the question that people ask the most into a report",
+    "Say in each report where its numbers come from",
+]
 
 [[question]]
 area = "Use"
 ask = "Two people ask for the same number. What do they get?"
-options = ["Two numbers", "The same one, for the most important questions", "The same one, with its definition in writing"]
+options = [
+    "Two numbers",
+    "The same one, for the most important questions",
+    "The same one, with its definition in writing",
+]
 answer = 0
-next = "Write the definition of three numbers, and use it everywhere"
+next = [
+    "Choose one version of the three numbers that people argue about, and use it everywhere",
+    "Write the definition of each number next to it",
+]
 
 [[question]]
 area = "Operation"
 ask = "A load fails at night. Who finds out first?"
-options = ["The person who needed the number", "The data team, when it looks", "The data team, because an alert tells it"]
+options = [
+    "The person who needed the number",
+    "The data team, when it looks",
+    "The data team, because an alert tells it",
+]
 answer = 0
-next = "Send an alert when a load fails, or when it brings no rows"
+next = [
+    "Look at last night's load every morning, before anyone needs it",
+    "Send an alert when a load fails, or when it brings no rows",
+]
 
 [[question]]
 area = "Operation"
 ask = "How does a change reach production?"
-options = ["Someone edits it there", "Through Git", "Through Git, with tests that run on their own"]
+options = [
+    "Someone edits it there",
+    "Through Git",
+    "Through Git, with tests that run on their own",
+]
 answer = 1
-next = "Add tests that run on every change"
+next = [
+    "Put the code in Git, and stop changing it in production",
+    "Add tests that run on every change",
+]
 
 [[question]]
 area = "Data"
 ask = "Do you know which data you have, and whose it is?"
-options = ["You have to ask around", "There is a list of the main sources", "There is a catalog, with an owner for each table"]
+options = [
+    "You have to ask around",
+    "There is a list of the main sources",
+    "There is a catalog, with an owner for each table",
+]
 answer = 1
-next = "Give every table an owner and a description"
+next = [
+    "Make a list of the main sources, and of who knows each one",
+    "Give every table an owner and a description",
+]
 
 [[question]]
 area = "Risk"
 ask = "What happens if the person who built it leaves?"
-options = ["It stops, sooner or later", "Someone could work it out", "Someone else already keeps it running"]
+options = [
+    "It stops, sooner or later",
+    "Someone could work it out",
+    "Someone else already keeps it running",
+]
 answer = 0
-next = "Have a second person run it from scratch, only with the written steps"
+next = [
+    "Write down the steps to run it from scratch",
+    "Have a second person run it, only with the written steps",
+]

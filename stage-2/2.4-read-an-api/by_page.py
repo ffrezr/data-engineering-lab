@@ -14,7 +14,8 @@ api = httpx.Client(
 first = api.get("/registrations", params={"page": 1}).json()
 rows = first["registrations"]
 for page in range(2, first["pages"] + 1):
-    rows += api.get("/registrations", params={"page": page}).json().get("registrations", [])
+    answer = api.get("/registrations", params={"page": page}).json()
+    rows += answer.get("registrations", [])
 
 with open("registrations.jsonl", "w") as file:
     for row in rows:

@@ -3,7 +3,10 @@
 
 def test_one_row_changes_the_winner(post):
     run = post("stage-1/1.2-one-row")
-    ingest = r'psql -c "\copy (SELECT * FROM chip_readings JOIN bibs USING (bib) ORDER BY reading_id) TO readings.csv CSV HEADER"'
+    ingest = (
+        'psql -c "COPY (SELECT * FROM chip_readings JOIN bibs USING (bib) ORDER BY reading_id) TO STDOUT CSV HEADER"'
+        " > readings.csv"
+    )
     winner = 'duckdb -csv -noheader race.duckdb "SELECT full_name FROM results ORDER BY finished_at LIMIT 1"'
     run("psql -f start.sql")
     run(ingest)
@@ -38,6 +41,7 @@ def test_the_race_company_is_starting(post):
 
 def test_the_week_of_the_first_pipeline(post):
     run = post("stage-1/p1-first-pipeline")
+    run("sed -i 's/ price,/ amount,/' pipeline.py")  # Whoever follows the post changes this word on Saturday
     run("python simulate.py reset")
     for day in range(1, 8):
         run(f"python simulate.py {day}")

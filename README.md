@@ -9,7 +9,7 @@ company, its races, its runners, and their results are invented.
 
 ## Start
 
-You need [Docker](https://docs.docker.com/get-started/get-docker/) and Git. The first start downloads
+You need [Docker](https://docs.docker.com/get-docker/) and Git. The first start downloads
 about 400 MB.
 
 ```bash
@@ -23,13 +23,15 @@ docker compose exec lab bash
 The last command opens a terminal inside the lab, with Python, DuckDB, and `psql`. Every other
 command of the series runs in there, so it is the same on Windows, macOS, and Linux.
 
+New posts bring new folders. `git pull` downloads them.
+
 ## Posts
 
 | Post | Folder |
 |---|---|
 | 1.1 What Does a Data Engineer Actually Do? | [`stage-1/1.1-job-map`](stage-1/1.1-job-map) |
 | 1.2 The Data Engineering Lifecycle, One Row at a Time | [`stage-1/1.2-one-row`](stage-1/1.2-one-row) |
-| 1.3 What Holds Up a Data Pipeline | [`stage-1/1.3-review`](stage-1/1.3-review) |
+| 1.3 The Six Undercurrents of a Data Pipeline | [`stage-1/1.3-review`](stage-1/1.3-review) |
 | 1.4 Data Maturity: What to Build First | [`stage-1/1.4-maturity`](stage-1/1.4-maturity) |
 | Practical 1. Build Your First Data Pipeline, Then Break It | [`stage-1/p1-first-pipeline`](stage-1/p1-first-pipeline) |
 | 2.1 OLTP vs. OLAP: The Same Query on Two Databases | [`stage-2/2.1-two-databases`](stage-2/2.1-two-databases) |
@@ -46,6 +48,9 @@ python -m pytest stage-1
 
 It runs the commands of the posts of that stage and compares what comes out. It uses a separate
 database and a temporary folder, so it doesn't touch your work.
+
+The check of stage 2 also covers post 2.2 if you start its two databases first, with
+`docker compose --profile nosql up -d --wait`.
 
 ## Stop
 

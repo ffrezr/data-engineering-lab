@@ -33,8 +33,12 @@ def analyze(stop, answers):
             answers.append(1)
 
 
-use_the_app(SECONDS)  # The first round only brings the data to memory
+# This part doesn't count. It brings the data to memory, so that the three rounds start in the same way
+with psycopg.connect() as app:
+    app.execute(QUESTION)
+use_the_app(SECONDS)
 
+print("People analyzing   Requests of the app   Half took under   Slowest 1% over")
 for people in (0, 1, 4):
     stop, answers = threading.Event(), []
     analysts = [threading.Thread(target=analyze, args=(stop, answers)) for _ in range(people)]
@@ -44,7 +48,5 @@ for people in (0, 1, 4):
     stop.set()
     for analyst in analysts:
         analyst.join()
-    print(
-        f"{people} analysts: {len(waits):>6,} requests of the app. "
-        f"Half of them took under {waits[len(waits) // 2]:.1f} ms, and the slowest 1% over {waits[int(len(waits) * 0.99)]:.1f} ms"
-    )
+    half, slowest = waits[len(waits) // 2], waits[int(len(waits) * 0.99)]
+    print(f"{people:>16}{len(waits):>22,}{half:>15.1f} ms{slowest:>15.1f} ms")

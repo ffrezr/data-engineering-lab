@@ -13,7 +13,8 @@ import psycopg
 with psycopg.connect() as app:
     rows = app.execute(
         """
-        SELECT registration_id, races.name, runner_id, status, price, registrations.currency, created_at
+        SELECT registration_id, races.name, runner_id, status, price,
+               registrations.currency, created_at
         FROM registrations
         JOIN races USING (race_id)
         ORDER BY registration_id

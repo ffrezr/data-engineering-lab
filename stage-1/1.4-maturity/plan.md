@@ -1,6 +1,6 @@
 # The first three months of the race company
 
-What this plan answers: how many runners will come to each race, to order water, medals, and buses.
+What this plan answers: how many people have signed up for each race, to order water, medals, and buses.
 The person who decides it is the head of operations.
 
 ## Month 1. Close and copy

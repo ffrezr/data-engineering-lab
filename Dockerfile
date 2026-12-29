@@ -12,7 +12,7 @@ RUN pip install --no-cache-dir -r /tmp/requirements.txt
 
 # The scripts import the code in lab/ from any folder. With an empty PYTHONTZPATH, Python takes the
 # time zones from the tzdata package, whose version is in requirements.txt
-ENV PYTHONPATH=/lab PYTHONDONTWRITEBYTECODE=1 PYTHONTZPATH="" PAGER=cat
+ENV PYTHONPATH=/lab PYTHONDONTWRITEBYTECODE=1 PYTHONTZPATH="" PAGER=cat PIP_DISABLE_PIP_VERSION_CHECK=1
 
 # Work as a normal user, so that the files you create in the folder are yours
 RUN useradd --create-home lab && mkdir -p /lab/data && chown lab:lab /lab /lab/data
