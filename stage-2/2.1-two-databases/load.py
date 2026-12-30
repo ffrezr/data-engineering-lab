@@ -48,12 +48,14 @@ with psycopg.connect() as app:
 file.unlink()
 step("The same readings in PostgreSQL", started)
 
-# PostgreSQL updates its statistics on its own a bit later. Doing it now makes every run the same
+# PostgreSQL does two things on its own a bit later: it updates its statistics, and it finishes writing
+# to disk. Doing both now makes every run the same, because nothing else is working while we measure
 started = time.perf_counter()
 with psycopg.connect(autocommit=True) as app:
     app.execute("VACUUM ANALYZE readings")
+    app.execute("CHECKPOINT")
     size = app.execute("SELECT pg_size_pretty(pg_table_size('readings'))").fetchone()[0]
-step("Statistics for PostgreSQL", started)
+step("Statistics, and the last of it to disk", started)
 
 warehouse.close()
 print(f"\nSize in PostgreSQL: {size}")
