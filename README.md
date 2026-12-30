@@ -20,6 +20,9 @@ docker compose up -d --wait
 docker compose exec lab bash
 ```
 
+On Linux, run `id -u` before the fourth line. If it doesn't say 1000, write its number in `.env`, in
+`LAB_UID`, so that the lab can write in the folder.
+
 The last command opens a terminal inside the lab, with Python, DuckDB, and `psql`. Every other
 command of the series runs in there, so it is the same on Windows, macOS, and Linux.
 

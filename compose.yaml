@@ -23,7 +23,10 @@ services:
 
   # Python, DuckDB, and psql. Every command of the series runs in here.
   lab:
-    build: .
+    build:
+      context: .
+      args:
+        LAB_UID: ${LAB_UID:-1000}
     init: true
     command: ["sleep", "infinity"]
     working_dir: /lab

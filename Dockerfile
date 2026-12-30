@@ -14,6 +14,8 @@ RUN pip install --no-cache-dir -r /tmp/requirements.txt
 # time zones from the tzdata package, whose version is in requirements.txt
 ENV PYTHONPATH=/lab PYTHONDONTWRITEBYTECODE=1 PYTHONTZPATH="" PAGER=cat PIP_DISABLE_PIP_VERSION_CHECK=1
 
-# Work as a normal user, so that the files you create in the folder are yours
-RUN useradd --create-home lab && mkdir -p /lab/data && chown lab:lab /lab /lab/data
+# Work as a normal user, so that the files you create in the folder are yours. Linux compares the
+# number of that user with yours, and .env can change it
+ARG LAB_UID=1000
+RUN useradd --create-home --uid "$LAB_UID" --non-unique lab && mkdir -p /lab/data && chown lab:lab /lab /lab/data
 USER lab
