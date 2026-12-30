@@ -27,12 +27,15 @@ def tables(query):
 
 
 def documents(*steps):
-    def reads():
-        question = {"aggregate": "runners", "pipeline": steps, "cursor": {}}
-        plan = races.command("explain", question, verbosity="executionStats")
-        return f"{find(plan, 'totalDocsExamined'):,} documents"
+    pipeline = list(steps)
 
-    return lambda: list(races.runners.aggregate(steps)), reads
+    def reads():
+        question = {"aggregate": "runners", "pipeline": pipeline, "cursor": {}}
+        plan = races.command("explain", question, verbosity="executionStats")
+        opened = find(plan, "totalDocsExamined")
+        return f"{opened:,} document{'' if opened == 1 else 's'}"
+
+    return lambda: list(races.runners.aggregate(pipeline)), reads
 
 
 def keys(name):

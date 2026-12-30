@@ -10,7 +10,7 @@ company, its races, its runners, and their results are invented.
 ## Start
 
 You need [Docker](https://docs.docker.com/get-docker/) and Git. The first start downloads
-about 400 MB.
+about 300 MB.
 
 ```bash
 git clone https://github.com/ffrezr/data-engineering-lab

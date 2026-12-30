@@ -12,8 +12,8 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:?Copy .env.example to .env first}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB}
-    # Two processors, like a small server, so that the times of post 2.1 look alike everywhere
-    cpus: 2
+    # It only uses the first two processors, like a small server, so that post 2.1 looks alike everywhere
+    cpuset: "0,1"
     volumes:
       - db:/var/lib/postgresql
     healthcheck:

@@ -2,7 +2,7 @@ FROM python:3.14-slim-trixie
 
 # psql has to be as new as the server, and Debian's own package is older
 RUN apt-get update \
- && apt-get install -y --no-install-recommends ca-certificates curl git postgresql-common \
+ && apt-get install -y --no-install-recommends ca-certificates curl postgresql-common \
  && /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y \
  && apt-get install -y --no-install-recommends postgresql-client-18 \
  && rm -rf /var/lib/apt/lists/*

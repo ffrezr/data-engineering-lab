@@ -33,13 +33,13 @@ def analyze(stop, answers):
             answers.append(1)
 
 
-# This part doesn't count. It brings the data to memory, so that the three rounds start in the same way
+# This part doesn't count. It brings the data to memory, so that both rounds start in the same way
 with psycopg.connect() as app:
     app.execute(QUESTION)
 use_the_app(SECONDS)
 
 print("People analyzing   Requests of the app   Half took under   Slowest 1% over")
-for people in (0, 1, 4):
+for people in (0, 4):
     stop, answers = threading.Event(), []
     analysts = [threading.Thread(target=analyze, args=(stop, answers)) for _ in range(people)]
     for analyst in analysts:

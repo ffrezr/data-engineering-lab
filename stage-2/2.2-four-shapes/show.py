@@ -27,5 +27,5 @@ print("\nKEY AND VALUE")
 print(f"  last:118   {store.get('last:118')}")
 
 print("\nTIME SERIES")
-points = store.ts().range("crossings:8:10", "-", "+", count=3)
+points = store.ts().range("crossings:8:10", "-", "+", count=2)
 print(f"  crossings:8:10   {', '.join(f'({at}, {chips:g})' for at, chips in points)} ...")
