@@ -4,8 +4,8 @@ The code of the [Data Engineering Path](https://franciscofrez.com/data-engineeri
 posts about data engineering that you follow by doing. Every post has a folder here, with what it
 runs, its exercise, and the solution.
 
-All of it works for the same company, which organizes and times running races in six cities. The
-company, its races, its runners, and their results are invented.
+All of it works for the same company, which organizes and times running races in six cities around the
+world. The company, its races, its runners, and their results are invented.
 
 ## Start
 
@@ -59,3 +59,8 @@ The check of stage 2 also covers post 2.2 if you start its two databases first, 
 
 Leave the lab with `exit`. Then `docker compose down` stops it and keeps your data, and
 `docker compose down --volumes` deletes it all.
+
+## License
+
+The code and the invented data are under the [MIT license](LICENSE), so you can use them in your own
+projects.
