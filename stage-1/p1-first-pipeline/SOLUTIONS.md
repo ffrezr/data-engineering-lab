@@ -18,4 +18,5 @@ Try to find at least four before you read this. Only two of the twelve raise an 
 | 12 | Every day | It only needs to read two tables, and it uses a user that can delete the database | No | Security | 11.1 |
 
 `solution.py` copies the whole table in one transaction. That fixes 2, 3, 4, 6, and 9 at once, and it
-also gives one total for each currency, which fixes 10.
+also gives one total for each currency, which fixes 10. Number 1 only hides: this copy doesn't look at
+days, but the first report that counts by day will.
