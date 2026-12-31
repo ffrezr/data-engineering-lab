@@ -1,5 +1,6 @@
--- Post 1.2. Three invented runners in the Casablanca Lighthouse Half, on October 4, 2026.
--- The race started at 08:00. Bibs 7 and 42 already finished, and the mat read bib 7 twice.
+-- Post 1.2. Three invented runners in the Berlin Linden Half, on October 4, 2026.
+-- The race started at 08:00 UTC, 10:00 in Berlin. Bibs 7 and 42 already finished, and the mat
+-- read bib 7 twice.
 \set QUIET on
 SET client_min_messages = warning;
 DROP TABLE IF EXISTS chip_readings, bibs;

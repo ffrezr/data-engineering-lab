@@ -10,7 +10,7 @@ import os
 
 import psycopg
 
-DISTANCE_KM = {"Mumbai First Light 10K": 10, "Casablanca Lighthouse Half": 21.097}
+DISTANCE_KM = {"Mumbai First Light 10K": 10, "Berlin Linden Half": 21.097}
 
 
 def clock(seconds: float) -> str:

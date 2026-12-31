@@ -23,8 +23,9 @@ docker compose exec lab bash
 On Linux, run `id -u` before the fourth line. If it doesn't say 1000, write its number in `.env`, in
 `LAB_UID`, so that the lab can write in the folder.
 
-The last command opens a terminal inside the lab, with Python, DuckDB, and `psql`. Every other
-command of the series runs in there, so it is the same on Windows, macOS, and Linux.
+The last command opens a terminal inside the lab, with Python, DuckDB, and `psql`. Its prompt starts
+with `lab@`. Every other command of the series runs in there, so it is the same on Windows, macOS, and
+Linux. If `psql` asks for a password, you are still outside of it: run the last command again.
 
 New posts bring new folders. `git pull` downloads them.
 

@@ -13,12 +13,12 @@ CREATE TABLE finishers (
 );
 
 INSERT INTO finishers VALUES
-    ('Mumbai First Light 10K',      11, 'Priya Weber',    '555-0111', 2352),
-    ('Mumbai First Light 10K',      23, 'Tomas Shah',     '555-0123', 2418),
-    ('Mumbai First Light 10K',      35, 'Lena Kato',      '555-0135', NULL),
-    ('Mumbai First Light 10K',      48, 'Omar Rojas',     '555-0148', 2967),
-    ('Casablanca Lighthouse Half',   7, 'Hugo Tazi',      '555-0107', 4465),
-    ('Casablanca Lighthouse Half',  42, 'Amina Klein',    '555-0142', 4418),
-    ('Casablanca Lighthouse Half', 118, 'Kenji Morales',  '555-0118', 4367);
+    ('Mumbai First Light 10K',  11, 'Priya Weber',    '555-0111', 2352),
+    ('Mumbai First Light 10K',  23, 'Tomas Shah',     '555-0123', 2418),
+    ('Mumbai First Light 10K',  35, 'Lena Kato',      '555-0135', NULL),
+    ('Mumbai First Light 10K',  48, 'Omar Rojas',     '555-0148', 2967),
+    ('Berlin Linden Half',       7, 'Hugo Tazi',      '555-0107', 4465),
+    ('Berlin Linden Half',      42, 'Amina Klein',    '555-0142', 4418),
+    ('Berlin Linden Half',     118, 'Kenji Morales',  '555-0118', 4367);
 
 \echo Ready: 7 finishers in 2 races

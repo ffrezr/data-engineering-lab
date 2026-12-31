@@ -8,5 +8,5 @@ def test_nobody_goes_missing():
 
 
 def test_the_pace_uses_the_distance_of_each_race():
-    assert public_row("Casablanca Lighthouse Half", 118, "Kenji Morales", 4367)[-1] == "0:03:27"
+    assert public_row("Berlin Linden Half", 118, "Kenji Morales", 4367)[-1] == "0:03:27"
     assert public_row("Mumbai First Light 10K", 11, "Priya Weber", 2352)[-1] == "0:03:55"
