@@ -2,9 +2,8 @@ from solution import public_row
 
 
 def test_nobody_goes_missing():
-    finishers = [("Mumbai First Light 10K", 35, "Lena Kato", None)]
-    published = [public_row(*finisher) for finisher in finishers]
-    assert len(published) == len(finishers)
+    row = public_row("Mumbai First Light 10K", 35, "Lena Kato", None)
+    assert row == ["Mumbai First Light 10K", 35, "Lena Kato", "not finished", ""]
 
 
 def test_the_pace_uses_the_distance_of_each_race():
